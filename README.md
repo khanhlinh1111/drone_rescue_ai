@@ -78,13 +78,35 @@ docker build -t drone-rescue-ai -f Dockerfile.jetson .
 pip install -r requirements.txt
 ```
 
+## 📂 Data Structure
+The project expects the following dataset structure (based on Zalo AI Challenge):
+
+```
+dataset/
+├── samples/
+│   ├── drone_video_001/
+│   │   ├── object_images/
+│   │   │   ├── img_1.jpg   # Reference Image 1
+│   │   │   ├── img_2.jpg   # Reference Image 2
+│   │   │   └── img_3.jpg   # Reference Image 3
+│   │   └── drone_video.mp4 # Search Area Video
+│   ├── drone_video_002/
+│   └── ...
+└── annotations/
+    └── annotations.json    # Ground Truth Labels
+```
+
 ## 🏃‍♂️ Usage
 
 ### 1. Data Preparation
-Convert raw Zalo AI Challenge dataset into the required JSON format:
+Extract frames from videos and format metadata for training:
 ```bash
-python prepare_data.py --input ./data/raw --output ./processed_data
+python prepare_data.py --input ./dataset --output ./processed_data
 ```
+This script will:
+1.  Match video IDs from `annotations.json` to folders in `samples/`.
+2.  Extract only the frames containing the target object (to save storage).
+3.  Generate `train_data.json` and `val_data.json` with normalized bounding boxes.
 
 ### 2. Training
 Train the model from scratch or resume from a checkpoint:
