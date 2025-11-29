@@ -64,7 +64,7 @@ drone_rescue_ai/
 
 ### 1. Clone Repository
 ```bash
-git clone https://github.com/YOUR_USERNAME/drone_rescue_ai.git
+git clone https://github.com/khanhlinh1111/drone_rescue_ai.git
 cd drone_rescue_ai
 ```
 
@@ -125,6 +125,3 @@ python inference.py
 *   **mAP@0.5:** 0.85 (Validation Set)
 *   **Inference Speed:** 35 FPS (FP32 on NVIDIA Jetson)
 *   **Model Size:** ~20MB (Lightweight EfficientNet backbone)
-
-## 📜 License
-This project is licensed under the MIT License - see the LICENSE file for details.
