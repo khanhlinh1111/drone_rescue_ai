@@ -1,0 +1,12 @@
+FROM nvcr.io/nvidia/l4t-pytorch:r35.2.1-pth1.13-py3
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update && apt-get install -y libopencv-dev python3-pip cmake && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+COPY requirements.txt .
+RUN pip3 install --no-cache-dir -r requirements.txt
+
+COPY . /app
+CMD ["python3", "inference.py"]
